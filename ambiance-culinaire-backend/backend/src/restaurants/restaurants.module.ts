@@ -4,10 +4,15 @@ import { Restaurant } from './restaurant.entity';
 import { RestaurantsController } from './restaurants.controller';
 import { RestaurantsService } from './restaurants.service';
 
+// Déclaration du module Restaurants
 @Module({
+  
   imports: [TypeOrmModule.forFeature([Restaurant])],
+
   controllers: [RestaurantsController],
+
   providers: [RestaurantsService],
+
   exports: [RestaurantsService, TypeOrmModule],
 })
 export class RestaurantsModule {}

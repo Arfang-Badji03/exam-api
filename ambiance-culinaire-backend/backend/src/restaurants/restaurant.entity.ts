@@ -1,8 +1,10 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { Reservation } from '../reservations/reservation.entity';
 
+// Déclare cette classe comme une entité TypeORM associée à la table "restaurants"
 @Entity('restaurants')
 export class Restaurant {
+
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -32,7 +34,7 @@ export class Restaurant {
 
   @Column('int')
   nbAvis: number;
-
+ 
   @Column('int')
   prixMoyen: number;
 
@@ -63,6 +65,7 @@ export class Restaurant {
   @CreateDateColumn()
   createdAt: Date;
 
+  // Date de la dernière mise à jour (mise à jour automatiquement)
   @UpdateDateColumn()
   updatedAt: Date;
 }

@@ -2,8 +2,10 @@ import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, Up
 import { Reservation } from '../reservations/reservation.entity';
 import { Role } from '../common/enums/role.enum';
 
+// Déclare cette classe comme une entité TypeORM associée à la table "users"
 @Entity('users')
 export class User {
+
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
