@@ -1,14 +1,9 @@
-import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  JoinColumn,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn,} from 'typeorm';
 import { Restaurant } from '../restaurants/restaurant.entity';
 import { User } from '../users/user.entity';
+
+
+  // Énumération des différents statuts possibles pour une réservation.
 
 export enum StatutReservation {
   EN_ATTENTE = 'en_attente',
@@ -16,11 +11,17 @@ export enum StatutReservation {
   ANNULEE = 'annulee',
 }
 
+ // Entité de la table 'reservations' dans la base de données.
+ 
 @Entity('reservations')
 export class Reservation {
+  
+ // Identifiant unique de la réservation, généré automatiquement sous format UUID.
+   
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+   // Clé étrangère pointant vers le restaurant concerné.
   @Column('int')
   restaurantId: number;
 

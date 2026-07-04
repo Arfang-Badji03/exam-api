@@ -6,6 +6,7 @@ import { Role } from '../common/enums/role.enum';
 import { Restaurant } from '../restaurants/restaurant.entity';
 import { User } from '../users/user.entity';
 
+// Service d'initialisation des données des utilisateurs et des restaurants.
 @Injectable()
 export class SeedService implements OnApplicationBootstrap {
   private readonly logger = new Logger(SeedService.name);
@@ -17,11 +18,13 @@ export class SeedService implements OnApplicationBootstrap {
     private readonly restaurantsRepository: Repository<Restaurant>,
   ) {}
 
+  // Méthode exécutée au démarrage de l'application pour initialiser les données de démonstration.
   async onApplicationBootstrap(): Promise<void> {
     await this.seedUsers();
     await this.seedRestaurants();
   }
 
+  // Crée des utilisateurs de démonstration si aucun utilisateur n'existe dans la base de données.
   private async seedUsers(): Promise<void> {
     const count = await this.usersRepository.count();
     if (count > 0) return;
@@ -42,10 +45,12 @@ export class SeedService implements OnApplicationBootstrap {
       ),
     );
 
+    // Enregistre les utilisateurs de démonstration dans la base de données.
     await this.usersRepository.save(hashed);
     this.logger.log('Utilisateurs de démonstration créés');
   }
 
+  // Crée des restaurants de démonstration si aucun restaurant n'existe dans la base de données.
   private async seedRestaurants(): Promise<void> {
     const count = await this.restaurantsRepository.count();
     if (count > 0) return;
@@ -161,6 +166,7 @@ export class SeedService implements OnApplicationBootstrap {
       },
     ];
 
+    // Enregistre les restaurants de démonstration dans la base de données.
     await this.restaurantsRepository.save(this.restaurantsRepository.create(restaurants));
     this.logger.log('Restaurants de démonstration créés');
   }

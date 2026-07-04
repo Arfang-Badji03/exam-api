@@ -9,12 +9,14 @@ import { QueryReservationsDto } from './dto/query-reservations.dto';
 import { UpdateReservationStatusDto } from './dto/update-reservation-status.dto';
 import { Reservation, StatutReservation } from './reservation.entity';
 
+// Interface représentant un utilisateur authentifié, utilisée pour vérifier les autorisations d'accès aux réservations.
 interface AuthenticatedUser {
   id: string;
   role: Role;
   email: string;
 }
 
+// Service de gestion des réservations, incluant la création, la récupération, la mise à jour et la suppression des réservations.
 @Injectable()
 export class ReservationsService {
   constructor(
@@ -24,6 +26,7 @@ export class ReservationsService {
     private readonly mailService: MailService,
   ) {}
 
+  // Crée une nouvelle réservation pour un restaurant donné, en vérifiant la disponibilité du restaurant et en envoyant un email de confirmation.
   async create(dto: CreateReservationDto, user?: Partial<AuthenticatedUser>) {
     const restaurant = await this.restaurantsService.findOne(dto.restaurantId);
 
@@ -46,13 +49,14 @@ export class ReservationsService {
     return saved;
   }
 
+  // Récupère toutes les réservations associées à une adresse email publique, triées par date de création décroissante.
   async findPublicByEmail(email: string): Promise<Reservation[]> {
     return this.reservationsRepository.find({
       where: { email },
       order: { dateCreation: 'DESC' },
     });
   }
-
+  // Récupère toutes les réservations associées à un utilisateur authentifié, triées par date de création décroissante.
   async findMine(user: AuthenticatedUser): Promise<Reservation[]> {
     return this.reservationsRepository.find({
       where: [{ userId: user.id }, { email: user.email }],
@@ -60,6 +64,7 @@ export class ReservationsService {
     });
   }
 
+  // Récupère toutes les réservations, avec la possibilité de filtrer par statut, email ou recherche textuelle sur le nom du restaurant ou du client.
   async findAll(query: QueryReservationsDto): Promise<Reservation[]> {
     const qb = this.reservationsRepository.createQueryBuilder('reservation');
 
@@ -82,6 +87,7 @@ export class ReservationsService {
     return qb.getMany();
   }
 
+  // Récupère une réservation spécifique par son identifiant unique. Si la réservation n'existe pas, une exception NotFoundException est levée.
   async findOne(id: string): Promise<Reservation> {
     const reservation = await this.reservationsRepository.findOne({ where: { id } });
     if (!reservation) {
@@ -90,6 +96,7 @@ export class ReservationsService {
     return reservation;
   }
 
+  // Récupère une réservation spécifique par son identifiant unique, en vérifiant les autorisations de l'utilisateur.
   async findOneForUser(id: string, user: AuthenticatedUser): Promise<Reservation> {
     const reservation = await this.findOne(id);
     const isPrivileged = [Role.ADMIN, Role.MANAGER].includes(user.role);
@@ -102,12 +109,14 @@ export class ReservationsService {
     return reservation;
   }
 
+  // Met à jour le statut d'une réservation spécifique. Si la réservation n'existe pas, une exception NotFoundException est levée.
   async updateStatus(id: string, dto: UpdateReservationStatusDto): Promise<Reservation> {
     const reservation = await this.findOne(id);
     reservation.statut = dto.statut;
     return this.reservationsRepository.save(reservation);
   }
 
+  // Supprime une réservation spécifique, en vérifiant les autorisations de l'utilisateur. Si la réservation n'existe pas, une exception NotFoundException est levée.
   async remove(id: string, user: AuthenticatedUser): Promise<{ message: string }> {
     const reservation = await this.findOne(id);
     const isPrivileged = [Role.ADMIN, Role.MANAGER].includes(user.role);
