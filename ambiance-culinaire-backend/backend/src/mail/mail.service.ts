@@ -18,6 +18,7 @@ export class MailService {
         pass: this.configService.get<string>('MAIL_PASS'),
       },
     });
+    //* Configuration du transporteur de messagerie pour l'envoi d'e-mails via SMTP. Utilise les variables d'environnement pour les paramètres de connexion. */
   }
 
   async sendReservationConfirmation(reservation: Reservation): Promise<void> {

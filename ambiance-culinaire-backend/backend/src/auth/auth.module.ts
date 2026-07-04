@@ -22,6 +22,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
         },
       }),
     }),
+    //* Ajout de la configuration du module JWT pour l'authentification */    
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],

@@ -16,6 +16,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       secretOrKey: configService.get<string>('JWT_SECRET', 'change_me_super_secret'),
     });
   }
+  //*codage de la stratégie JWT backend et la validation de l'utilisateur à partir du payload du token JWT. 
 
   async validate(payload: { sub: string; email: string; role: string }) {
     const user = await this.usersService.findById(payload.sub).catch(() => null);
